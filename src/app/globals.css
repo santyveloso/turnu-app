@@ -1,0 +1,564 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  /* Turnu · "Recreio crescido": white cards with an ink edge and a solid drop,
+     soft colours with a job (sun = time, mint = right, coral = mistakes, lilac = next). */
+  --bg: #f6f2ea;
+  --surface: #ffffff;
+  --surface-2: #f8f4ec;
+  --surface-3: #ebe5d8;
+  --ink: #22212b;
+  --ink-2: #55535f;
+  --ink-3: #686572;
+  --line: #e4ddcf;
+  /* The edge every card, button and chip shares. */
+  --edge: #22212b;
+  --font-study: var(--font-display);
+
+  --brand: #4a5bd4;
+  --brand-deep: #3a49b8;
+  --brand-ink: #ffffff;
+  --brand-soft: #e6e8fb;
+
+  /* Strong accents: small doses only (step numbers, bars, the streak flame). */
+  --sun: #f5d06a;
+  --mint: #9fd8bd;
+  --coral: #ec7b62;
+  --lilac: #d6d0f5;
+
+  /* Soft fills for whole cards; ink text on top. */
+  --block-lavender: #e6e8fb;
+  --block-sage: #e3f4eb;
+  --block-ochre: #fbefc9;
+  --block-sky: #e2ecfa;
+  --block-clay: #fbe2da;
+  --block-rose: #fadfe6;
+
+  --yellow: #fff0d6;
+  --yellow-ink: #5c2d08;
+  --yellow-deep: #f0cf94;
+  --blue: #ebebf7;
+  --blue-ink: #3a3fa0;
+  --blue-deep: #bccdf6;
+  --pink: #ffe7f1;
+  --pink-ink: #6e1a3f;
+  --pink-deep: #f5bdd4;
+  --green: #ddf5e6;
+  --green-ink: #0f5132;
+  --green-deep: #a9dfbe;
+  --purple: #efe7ff;
+  --purple-ink: #3e1f7a;
+  --purple-deep: #d1bff7;
+  --orange: #ffe6d5;
+  --orange-ink: #7a2e0b;
+  --orange-deep: #f6c3a0;
+  --navy: #141a2e;
+  --navy-ink: #f2f0eb;
+
+  --ok: #23704c;
+  --ok-deep: #1d6142;
+  --ok-soft: #e3f4eb;
+  --bad: #b8323a;
+  --bad-deep: #9e2b31;
+  --bad-soft: #fbe2da;
+  --warn: #8f5500;
+  --warn-deep: #774600;
+  --warn-soft: #fbefc9;
+  --flame: #ff7a1a;
+  --gold: #f5b82e;
+
+  --shadow: 0 4px 0 var(--edge);
+  --ease-out: cubic-bezier(.2, .8, .3, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17161a;
+    --surface: #211f25;
+    --surface-2: #2b2930;
+    --surface-3: #3a3740;
+    --ink: #f4f1ea;
+    --ink-2: #c3beb4;
+    --ink-3: #8a857c;
+    --line: #34313a;
+
+    --brand: #5b86ff;
+    --brand-deep: #2f55c9;
+    --brand-ink: #ffffff;
+    --brand-soft: #1f2b4d;
+
+    --yellow: #3a2f1c;
+    --yellow-ink: #ffd99a;
+    --yellow-deep: #52412a;
+    --blue: #1f2b4d;
+    --blue-ink: #b9ccff;
+    --blue-deep: #2c3d69;
+    --pink: #3d2130;
+    --pink-ink: #ffbdd8;
+    --pink-deep: #573043;
+    --green: #173628;
+    --green-ink: #9ee6bb;
+    --green-deep: #214b37;
+    --purple: #2c2345;
+    --purple-ink: #d6c6ff;
+    --purple-deep: #3d3160;
+    --orange: #3d2519;
+    --orange-ink: #ffc39e;
+    --orange-deep: #573424;
+    --navy: #f2f0eb;
+    --navy-ink: #141a2e;
+
+    --ok: #3ccf7f;
+    --ok-deep: #22955a;
+    --ok-soft: #173628;
+    --bad: #ff6b6f;
+    --bad-deep: #c4474b;
+    --bad-soft: #3d1c1d;
+    --warn: #f5b82e;
+    --warn-deep: #b8860b;
+    --warn-soft: #3a2c12;
+    --shadow: 0 1px 0 rgb(0 0 0 / 0.2);
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-sun: var(--sun);
+  --color-mint: var(--mint);
+  --color-coral: var(--coral);
+  --color-lilac: var(--lilac);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-flame: var(--flame);
+  --color-gold: var(--gold);
+  --font-sans: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  --font-study: var(--font-display-grotesque), var(--font-nunito), system-ui, sans-serif;
+  --font-display: var(--font-display-grotesque), var(--font-nunito), system-ui, sans-serif;
+  --shadow-card: var(--shadow);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+@layer base {
+  :is(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+  }
+}
+
+/* Old serif hooks now point at the display grotesque; give them its weight. */
+.font-study { font-weight: 800; letter-spacing: -0.035em; }
+
+/* ---------- surfaces ---------- */
+
+/* The one card: white, ink edge, solid drop. `panel` is the same without padding. */
+@utility panel {
+  @apply rounded-[22px] border-2 border-edge bg-surface;
+  box-shadow: 0 4px 0 var(--edge);
+}
+@utility card {
+  @apply panel p-5;
+}
+
+/* Retired: the paper grid. Kept as a no-op so old markup stays harmless. */
+@utility mesh {
+  background: transparent;
+}
+
+@utility block-lavender { background-color: var(--block-lavender); color: var(--ink); }
+@utility block-sage { background-color: var(--block-sage); color: var(--ink); }
+@utility block-ochre { background-color: var(--block-ochre); color: var(--ink); }
+@utility block-sky { background-color: var(--block-sky); color: var(--ink); }
+@utility block-clay { background-color: var(--block-clay); color: var(--ink); }
+@utility block-rose { background-color: var(--block-rose); color: var(--ink); }
+
+@utility tile {
+  @apply rounded-2xl border-2 border-edge bg-surface p-4;
+  box-shadow: 0 3px 0 var(--edge);
+  transition: transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
+  @media (hover: hover) {
+    &:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--edge); }
+  }
+}
+
+@utility sticker {
+  @apply rounded-2xl border-2 border-dashed;
+}
+
+/* ---------- buttons ---------- */
+
+/* Buttons sit on a solid drop and sink into it when pressed. */
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border-2 border-edge px-4 py-2.5 text-sm font-extrabold select-none disabled:pointer-events-none disabled:opacity-50;
+  box-shadow: 0 4px 0 var(--edge);
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out), background-color 120ms;
+  &:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--edge); }
+  @media (prefers-reduced-motion: reduce) {
+    &:active { transform: none; }
+  }
+}
+
+@utility btn-primary {
+  @apply btn bg-brand text-brand-ink hover:bg-brand-deep;
+}
+
+@utility btn-ghost {
+  @apply btn bg-surface text-ink hover:bg-surface-2;
+}
+
+@utility btn-ok {
+  @apply btn text-white;
+  background: var(--ok-deep);
+}
+
+/* ---------- forms & text ---------- */
+
+@utility input {
+  @apply w-full rounded-xl border-2 border-edge bg-surface px-3 py-2.5 text-base text-ink placeholder:text-ink-3 focus:border-brand;
+}
+
+@utility label {
+  @apply mb-1.5 block text-sm font-bold text-ink-2;
+}
+
+@utility h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+@utility h2 {
+  @apply font-display text-xl font-extrabold;
+  letter-spacing: -.03em;
+  text-wrap: pretty;
+}
+
+@utility chip {
+  @apply inline-flex items-center gap-1 rounded-full border-2 border-edge px-3 py-0.5 text-sm font-extrabold;
+}
+
+/* Pastel tones: bg-tone + ink text; `--depth` feeds .btn / .tile shadows. */
+@utility tone-yellow {
+  background-color: var(--yellow);
+  color: var(--yellow-ink);
+  --depth: var(--yellow-deep);
+}
+@utility tone-blue {
+  background-color: var(--blue);
+  color: var(--blue-ink);
+  --depth: var(--blue-deep);
+}
+@utility tone-pink {
+  background-color: var(--pink);
+  color: var(--pink-ink);
+  --depth: var(--pink-deep);
+}
+@utility tone-green {
+  background-color: var(--green);
+  color: var(--green-ink);
+  --depth: var(--green-deep);
+}
+@utility tone-purple {
+  background-color: var(--purple);
+  color: var(--purple-ink);
+  --depth: var(--purple-deep);
+}
+@utility tone-orange {
+  background-color: var(--orange);
+  color: var(--orange-ink);
+  --depth: var(--orange-deep);
+}
+@utility tone-navy {
+  background-color: var(--navy);
+  color: var(--navy-ink);
+  --depth: #000;
+}
+
+@utility prose-turnu {
+  & p {
+    @apply mb-3 last:mb-0;
+  }
+  & ul {
+    @apply mb-3 list-disc pl-5;
+  }
+  & ol {
+    @apply mb-3 list-decimal pl-5;
+  }
+  & strong {
+    @apply font-extrabold;
+  }
+  & h1,
+  & h2 {
+    @apply mt-5 mb-2 font-display text-xl font-black first:mt-0;
+  }
+  & h3 {
+    @apply mt-4 mb-1.5 font-display text-lg font-black;
+  }
+}
+
+/* ---------- motion ---------- */
+
+@keyframes pop-up {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -18px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -40px) scale(0.95);
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes bounce-in {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes confetti {
+  0% {
+    transform: translate(0, 0) rotate(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1) rotate(-3deg);
+  }
+  50% {
+    transform: scale(1.12) rotate(3deg);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-7px);
+  }
+  40%,
+  80% {
+    transform: translateX(7px);
+  }
+}
+
+@keyframes dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes fill {
+  from {
+    width: 0;
+  }
+}
+
+/* Signature gestures: one per screen, once, with meaning. */
+@keyframes sheet-rise {
+  from { opacity: 0; transform: translateY(14px) rotate(-.6deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sheen {
+  0% { transform: translateX(-60%) rotate(18deg); opacity: 0; }
+  12% { opacity: 1; }
+  45%, 100% { transform: translateX(260%) rotate(18deg); opacity: 0; }
+}
+@keyframes peek {
+  from { transform: translateY(26px) rotate(6deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes wave {
+  0%, 100% { transform: rotate(0); }
+  30% { transform: rotate(-14deg); }
+  60% { transform: rotate(8deg); }
+}
+@keyframes hop {
+  0% { transform: translateY(0) scale(1, 1); }
+  30% { transform: translateY(-10px) scale(.97, 1.03); }
+  60% { transform: translateY(0) scale(1.03, .97); }
+  100% { transform: none; }
+}
+@keyframes lean {
+  0% { transform: rotate(0); }
+  40% { transform: rotate(-7deg); }
+  100% { transform: rotate(0); }
+}
+
+@keyframes card-sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+/* Flashcards in the review banner rock from their bottom edge. */
+.card-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: card-sway 3.6s ease-in-out infinite; }
+
+@keyframes caret-blink { 50% { opacity: 0; } }
+.caret-blink { animation: caret-blink 1s steps(1) infinite; }
+
+.bolus-wave { transform-box: fill-box; transform-origin: 0% 100%; animation: wave 1.4s var(--ease-out) .5s 2 both; }
+
+@utility animate-sheet-rise { animation: sheet-rise .45s var(--ease-out) both; }
+@utility animate-peek { animation: peek .8s var(--ease-out) .25s both; }
+@utility animate-hop { animation: hop .55s var(--ease-out) both; }
+@utility animate-lean { animation: lean .6s var(--ease-out) both; }
+
+.mascot-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.5s infinite;
+}
+
+@utility animate-slide-in {
+  animation: slide-in 0.35s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+@utility animate-float {
+  animation: float 3.2s ease-in-out infinite;
+}
+@utility animate-flicker {
+  animation: flicker 1.1s ease-in-out infinite;
+}
+@utility animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+@utility animate-fill {
+  animation: fill 0.9s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+@utility typing-dot {
+  animation: dot 1.1s infinite;
+}
+
+@utility animate-pop {
+  animation: pop-up 1.3s ease-out forwards;
+}
+@utility animate-wiggle {
+  animation: wiggle 1.6s ease-in-out infinite;
+}
+@utility animate-bounce-in {
+  animation: bounce-in 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes loadbar {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+
+/* Printing a summary: only the article, no app chrome. */
+@media print {
+  body > div > aside,
+  body > div > div > header,
+  nav {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+  }
+}

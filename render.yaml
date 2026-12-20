@@ -1,0 +1,40 @@
+# Blueprint do Turnu no Render (fase de testes). Os segredos têm sync: false: o Render pede-os
+# no dashboard ao criar o Blueprint e nunca ficam neste ficheiro. Ver "Deploy" no README.
+services:
+  - type: web
+    name: turnu
+    runtime: node
+    region: frankfurt
+    plan: free
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: npm ci && npm run build && node scripts/fetch-model.mjs
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TURNU_TEST_PHASE
+        value: "1"
+      - key: TURNU_PROVIDER
+        value: openai
+      - key: SUPABASE_BUCKET
+        value: turnu
+      # Plano free (512 MB): o modelo de embeddings só carrega quando é preciso. Num plano com 2 GB, tirar.
+      - key: TURNU_LAZY_EMBEDDINGS
+        value: "1"
+      # Segredos (preenchidos à mão no dashboard):
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: TURNU_ADMINS
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false

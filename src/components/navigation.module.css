@@ -1,0 +1,83 @@
+.sideNav { display: grid; gap: 4px; }
+
+.sideNav a, .bottomNav a {
+  display: flex;
+  min-height: 44px;
+  min-width: 0;
+  align-items: center;
+  color: var(--ink-2);
+  font-weight: 800;
+}
+
+.sideNav a {
+  gap: 10px;
+  padding: 8px 11px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  font-size: .875rem;
+}
+/* Each destination keeps a small colour square: the same colour as its cards. */
+.sideNav a svg {
+  box-sizing: content-box;
+  padding: 4px;
+  border: 2px solid var(--edge);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.sideNav a:nth-child(1) svg { background: var(--block-ochre); }
+.sideNav a:nth-child(2) svg { background: var(--block-lavender); }
+.sideNav a:nth-child(3) svg { background: var(--block-clay); }
+.sideNav a:nth-child(4) svg { background: var(--block-sage); }
+.sideNav a:nth-child(5) svg { background: var(--block-sky); }
+
+.sideNav a { position: relative; }
+.sideNav a[aria-current] {
+  border-color: var(--edge);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 3px 0 var(--edge);
+}
+
+.bottomNav {
+  position: fixed;
+  inset: auto 12px 8px;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border: 2px solid var(--edge);
+  border-radius: 20px;
+  padding: 4px 3px max(4px, env(safe-area-inset-bottom));
+  background: var(--surface);
+  box-shadow: 0 4px 0 var(--edge);
+}
+
+.bottomNav a {
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 13px;
+  color: var(--ink-2);
+  font-weight: 800;
+  font-size: clamp(.59rem, 2.85vw, .7rem);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.bottomNav a[aria-current] { background: var(--block-ochre); color: var(--ink); box-shadow: inset 0 0 0 2px var(--edge); }
+.bottomNav a:focus-visible { outline: 2px solid var(--brand); outline-offset: -3px; }
+
+@media (hover: hover) {
+  .sideNav a:hover:not([aria-current]) { background: var(--surface-2); color: var(--ink); }
+  .bottomNav a:hover:not([aria-current]) { color: var(--ink); }
+}
+
+@media (min-width: 768px) {
+  .bottomNav { display: none; }
+}
+
+@media (max-width: 360px) {
+  .bottomNav { inset-inline: 7px; }
+  .bottomNav a { font-size: .6rem; letter-spacing: -.01em; }
+  .bottomNav a span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+}

@@ -1,0 +1,81 @@
+.card {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 14px;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: clamp(18px, 2.4vw, 28px);
+  border: 2px solid var(--edge);
+  box-shadow: 0 4px 0 var(--edge);
+}
+
+.card > * { position: relative; }
+
+.top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.icon { width: clamp(44px, 5vw, 60px); height: clamp(44px, 5vw, 60px); color: var(--ink); }
+.tag {
+  border: 2px solid var(--edge);
+  border-radius: 999px;
+  padding: 2px 10px;
+  background: var(--surface);
+  font-size: .6875rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.name {
+  margin-top: 6px;
+  font-family: var(--font-study);
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -.03em;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  text-wrap: balance;
+}
+
+.progress { display: grid; gap: 7px; }
+.count { font-size: .8125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.count strong { font-size: 1.05rem; font-weight: 900; }
+.count span { font-weight: 600; opacity: .75; }
+.bar { display: block; height: 12px; overflow: hidden; border: 2px solid var(--edge); border-radius: 99px; background: var(--surface); }
+.bar > span { display: block; height: 100%; min-width: 6px; border-radius: inherit; background: var(--mint); animation: grow .9s var(--ease-out) both; }
+
+.topics { display: grid; border-top: 1px solid rgb(29 33 64 / 0.16); }
+.topics li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  border-bottom: 1px solid rgb(29 33 64 / 0.16);
+  font-size: .875rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.topics li > span { width: 10px; height: 10px; flex: none; border: 1.6px solid var(--ink); border-radius: 50%; }
+.topics li[data-state="done"] > span { background: var(--ink); }
+.topics li[data-state="current"] { font-weight: 850; }
+.topics li[data-state="current"] > span { border-width: 3px; }
+
+.rows { display: grid; border-top: 1px solid rgb(29 33 64 / 0.16); }
+.rows > div { display: grid; grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid rgb(29 33 64 / 0.16); font-size: .8125rem; }
+.rows dt { opacity: .72; }
+.rows dd { font-weight: 750; overflow-wrap: anywhere; }
+
+.sm { gap: 10px; border-radius: 20px; padding: 16px 18px; }
+.sm .icon { width: 36px; height: 36px; }
+.sm .name { font-size: 1.3rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bar > span { animation: none; }
+}
+
+@keyframes grow { from { width: 0; min-width: 0; } }
+
+/* In the small card the row value gets the full width (a topic title won't fit beside its label). */
+.sm .rows > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
