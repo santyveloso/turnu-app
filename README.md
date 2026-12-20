@@ -2,8 +2,8 @@
 
 # Turnu
 
-**Parceiro de estudo para alunos de Enfermagem.**
-Transforma as sebentas de cada UC em sessões curtas, revisão espaçada e um plano até ao exame, sempre com a fonte citada.
+**An AI companion for nursing students.**
+It helps each student see what they actually need to focus on and what's really holding their results back, by getting to know the student and not just the course material.
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
@@ -14,183 +14,186 @@ Transforma as sebentas de cada UC em sessões curtas, revisão espaçada e um pl
 
 ---
 
-## Índice
+## Contents
 
-- [O que faz](#o-que-faz)
-- [Como funciona](#como-funciona)
+- [What it does](#what-it-does)
+- [How it works](#how-it-works)
 - [Stack](#stack)
-- [Começar em local](#começar-em-local)
-- [Configuração](#configuração)
+- [Run it locally](#run-it-locally)
+- [Configuration](#configuration)
 - [Scripts](#scripts)
-- [Estrutura do projeto](#estrutura-do-projeto)
-- [Dados e privacidade](#dados-e-privacidade)
-- [Antes de alunos reais](#antes-de-alunos-reais)
+- [Project structure](#project-structure)
+- [Data and privacy](#data-and-privacy)
+- [Deploy](#deploy)
+- [Before real students](#before-real-students)
+
+The interface is in European Portuguese, because it's built for nursing students in Portugal.
 
 ---
 
-## O que faz
+## What it does
 
-| Área | Rota | O que faz |
+| Area | Route | What it does |
 |---|---|---|
-| **Hoje** | `/` | Revisão do dia e a sessão seguinte do caminho. Sessões de 5 minutos, com perguntas novas a cada repetição. |
-| **Plano** | `/plano` | O aluno escolhe a matéria de cada frequência; plano dia a dia que se reajusta com os resultados. Na véspera, simulado. |
-| **Sebentas** | `/materiais` | Upload de PDF; tópicos extraídos automaticamente. Privadas por defeito, partilháveis com a UC. |
-| **Tutor** | `/tutor` | Perguntas sobre a matéria, respondidas só com base nas sebentas e com citação da página. Adapta-se aos pontos fracos do aluno. |
-| **Simulados** | `/simulados` | Âmbito da frequência, tempo limite, escolha múltipla e desenvolvimento. Os erros entram na revisão. |
-| **Progresso** | `/progresso` | Domínio por tópico, regularidade semanal e se o aluno chega a tempo da frequência. |
-| **Resumos** | `/resumos` | Resumos com fontes, editáveis, exportáveis em `.md` ou PDF. |
-| **Cartas** | `/cartas` | Baralhos com repetição espaçada e exportação para o Anki. |
-| **Cálculos** | `/calculos` | Treino de doses, perfusões e gotas/min, corrigido por código (não pela IA). |
-| **Casos clínicos** | `/casos` | Planos de cuidados com linguagem CIPE. |
-| **Ensino clínico** | `/ensino-clinico` | Guias de procedimento para preparar o turno. |
-| **Admin** | `/admin` | Uso, retenção, falhas de IA e problemas reportados pelos alunos. |
+| **Today** | `/` | The day's review and the next session on the student's path. Five-minute sessions, with new questions each time. |
+| **Plan** | `/plano` | The student picks what each exam covers and gets a day-by-day plan that adjusts to their results, with a mock exam the day before. |
+| **Notes** | `/materiais` | PDF upload with topics extracted automatically. Private by default, shareable with the rest of the course. |
+| **Tutor** | `/tutor` | Questions about the material, answered only from the student's notes and citing the page. It adapts to the student's weak spots. |
+| **Mock exams** | `/simulados` | Scoped to the exam, timed, with multiple choice and open answers. Mistakes go into the review. |
+| **Progress** | `/progresso` | Mastery per topic, weekly consistency and whether the student will be ready in time for the exam. |
+| **Summaries** | `/resumos` | Summaries with sources, editable and exportable as `.md` or PDF. |
+| **Flashcards** | `/cartas` | Spaced-repetition decks with export to Anki. |
+| **Dosage calculations** | `/calculos` | Practice for doses, infusions and drops per minute, graded by code rather than by the AI. |
+| **Clinical cases** | `/casos` | Care plans using ICNP nursing language. |
+| **Clinical placement** | `/ensino-clinico` | Procedure guides to prepare for a shift. |
+| **Admin** | `/admin` | Usage, retention, AI failures and problems reported by students. |
 
-### Regras de aprendizagem
+### Learning rules
 
-| Conceito | Regra |
+| Concept | Rule |
 |---|---|
-| **Correção** | Cada sessão é guardada e corrigida no servidor. Se a IA falhar, a resposta fica "por corrigir" e não conta. |
-| **Dominado** | Duas sessões seguidas com ≥ 80%, em dias diferentes e com perguntas diferentes. |
-| **Revisão** | Repetição espaçada sobre os erros das sessões e dos simulados. |
+| **Grading** | Every session is saved and graded on the server. If the AI fails, the answer stays "ungraded" and doesn't count. |
+| **Mastered** | Two sessions in a row at 80% or more, on different days and with different questions. |
+| **Review** | Spaced repetition over mistakes from sessions and mock exams. |
 
 ---
 
-## Como funciona
+## How it works
 
 ```mermaid
 flowchart LR
-    A[Aluno] --> B[App Turnu]
-    B --> D[(Base de dados)]
-    B --> F[IA]
+    A[Student] --> B[Turnu app]
+    B --> D[(Database)]
+    B --> F[AI]
 ```
 
-1. O aluno carrega as sebentas em PDF. A app divide-as em excertos e guarda-os na base de dados.
-2. Quando o aluno pergunta algo ou faz uma sessão, a app procura os excertos certos e envia-os à IA com a pergunta.
-3. A IA responde só com base nesses excertos e a app mostra de que página veio a resposta.
-4. Cada aluno tem um limite diário de pedidos à IA, para controlar custos.
+1. The student uploads their notes as PDFs. The app splits them into passages and stores them in the database.
+2. When the student asks something or starts a session, the app finds the right passages and sends them to the AI with the question.
+3. The AI answers only from those passages, and the app shows which page the answer came from.
+4. Each student has a daily limit of AI requests, to keep costs under control.
 
 ---
 
 ## Stack
 
-| Camada | Tecnologia |
+| Layer | Technology |
 |---|---|
 | Framework | Next.js 16 (App Router) · React 19 · TypeScript |
 | UI | Tailwind CSS 4 · Lucide |
-| Base de dados | Postgres 16 · pgvector · Drizzle ORM |
-| IA | OpenAI SDK · Anthropic SDK |
+| Database | Postgres 16 · pgvector · Drizzle ORM |
+| AI | OpenAI SDK · Anthropic SDK |
 | Embeddings | transformers.js (`multilingual-e5-small`) |
 | PDF | unpdf |
 | Email | Resend |
 
 ---
 
-## Começar em local
+## Run it locally
 
-**Requisitos:** Node 24 e Postgres 16 com a extensão pgvector.
+**Requirements:** Node 24 and Postgres 16 with the pgvector extension.
 
 ```bash
 createdb turnu
 npm install
 cp .env.example .env.local
-npm run db:setup   # cria ou atualiza o esquema (idempotente)
+npm run db:setup   # creates or updates the schema (idempotent)
 npm run dev
 ```
 
-Abre <http://localhost:3000> e carrega em **Entrar em modo demo** para usar um perfil de teste sem preencher o registo.
+Open <http://localhost:3000> and click **Entrar em modo demo** to use a test profile without signing up.
 
 > [!NOTE]
-> Na primeira ingestão de uma sebenta é descarregado o modelo de embeddings (~120 MB).
+> The first time a PDF is ingested, the embeddings model is downloaded (~120 MB).
 
 ---
 
-## Configuração
+## Configuration
 
-Todas as variáveis estão documentadas em [`.env.example`](.env.example).
+Every variable is documented in [`.env.example`](.env.example).
 
-| Variável | Obrigatória | Descrição |
+| Variable | Required | Description |
 |---|:---:|---|
-| `DATABASE_URL` | ✅ | Ligação ao Postgres. |
-| `TURNU_PROVIDER` | Produção | `openai` ou `anthropic`. Em local, por defeito, usa o Codex CLI. |
-| `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` | Produção | Chave do fornecedor escolhido. |
-| `TURNU_MODEL` | — | Modelo a usar (por defeito `gpt-6-luna` com OpenAI). |
-| `TURNU_DAILY_AI_LIMIT` | — | Pedidos à IA por aluno por dia. Por defeito `150`. |
-| `TURNU_APP_URL` | Produção | Endereço público, usado nos links de login. No Render, se faltar, usa o `RENDER_EXTERNAL_URL`. |
-| `SMTP_USER` · `SMTP_PASS` | Produção | Envio dos links de login por SMTP (Gmail por defeito: o email e uma palavra-passe de app). `SMTP_HOST` e `SMTP_PORT` mudam o servidor. |
-| `RESEND_API_KEY` · `MAIL_FROM` | — | Alternativa ao SMTP (tem prioridade se existir). `MAIL_FROM` também serve de remetente no SMTP. Sem nenhum dos dois, em local o link aparece no ecrã. |
-| `TURNU_ADMINS` | — | Emails com acesso a `/admin`, separados por vírgulas. |
-| `TURNU_TEST_PHASE` | — | `1` liga a fase de testes: botão de feedback, banner e registo de cliques com consentimento e a entrada de admin por `npm run admin:link`. |
-| `SUPABASE_URL` · `SUPABASE_SERVICE_ROLE_KEY` | Produção | Ficheiros (sebentas originais e capturas) num bucket privado do Supabase Storage. Sem elas, vão para o disco. |
-| `SUPABASE_BUCKET` | — | Nome do bucket. Por defeito `turnu`. |
-| `TURNU_STORAGE_DIR` | — | Pasta dos ficheiros quando não há Supabase. Por defeito `./storage`. |
-| `TURNU_MIN_SIM` | — | Limiar de relevância da pesquisa. Por defeito `0.83`. |
+| `DATABASE_URL` | ✅ | Postgres connection string. |
+| `TURNU_PROVIDER` | Production | `openai` or `anthropic`. Locally it uses the Codex CLI by default. |
+| `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` | Production | Key for the chosen provider. |
+| `TURNU_MODEL` | — | Model to use (`gpt-6-luna` by default with OpenAI). |
+| `TURNU_DAILY_AI_LIMIT` | — | AI requests per student per day. Defaults to `150`. |
+| `TURNU_APP_URL` | Production | Public URL, used in login links. On Render it falls back to `RENDER_EXTERNAL_URL`. |
+| `SMTP_USER` · `SMTP_PASS` | Production | Sends login links over SMTP (Gmail by default: the address and an app password). `SMTP_HOST` and `SMTP_PORT` change the server. |
+| `RESEND_API_KEY` · `MAIL_FROM` | — | Alternative to SMTP, used first when set. `MAIL_FROM` is also the SMTP sender. With neither, the link is shown on screen when running locally. |
+| `TURNU_ADMINS` | — | Comma-separated emails with access to `/admin`. |
+| `TURNU_TEST_PHASE` | — | `1` turns on the test phase: feedback button, banner, click logging with consent, and admin sign-in through `npm run admin:link`. |
+| `SUPABASE_URL` · `SUPABASE_SERVICE_ROLE_KEY` | Production | Stores files (original PDFs and screenshots) in a private Supabase Storage bucket. Without them, files go to disk. |
+| `SUPABASE_BUCKET` | — | Bucket name. Defaults to `turnu`. |
+| `TURNU_STORAGE_DIR` | — | Folder for files when there's no Supabase. Defaults to `./storage`. |
+| `TURNU_MIN_SIM` | — | Relevance threshold for search. Defaults to `0.83`. |
 
 ---
 
 ## Scripts
 
-| Comando | O que faz |
+| Command | What it does |
 |---|---|
-| `npm run dev` | Servidor de desenvolvimento. |
-| `npm run build` · `npm start` | Build e servidor de produção. |
-| `npm run db:setup` | Aplica `db/init.sql` à base de dados. |
-| `npm run check:isolation` | Prova com dois alunos de teste que um não vê nada do outro. |
-| `npm run admin:link` | Link de entrada de admin, de uso único, para a fase de testes (`-- --prod <url>` para produção). |
-| `npm run storage:setup` | Cria o bucket privado no Supabase e testa escrever, ler e apagar. |
-| `npm run typecheck` | Verificação de tipos. |
+| `npm run dev` | Development server. |
+| `npm run build` · `npm start` | Production build and server. |
+| `npm run db:setup` | Applies `db/init.sql` to the database. |
+| `npm run check:isolation` | Uses two test students to prove that neither can see the other's data. |
+| `npm run admin:link` | One-time admin sign-in link for the test phase (`-- --prod <url>` for production). |
+| `npm run storage:setup` | Creates the private Supabase bucket and tests writing, reading and deleting. |
+| `npm run typecheck` | Type check. |
 | `npm run lint` | ESLint. |
 
 ---
 
-## Estrutura do projeto
+## Project structure
 
 ```text
 turnu/
-├── db/init.sql          # esquema da base de dados (fonte de verdade)
-├── scripts/           # isolamento entre alunos, admin, storage
-├── public/              # imagens estáticas
+├── db/init.sql          # database schema (source of truth)
+├── scripts/             # student isolation, admin, storage
+├── public/              # static images
 └── src/
     ├── app/
-    │   ├── (app)/       # ecrãs autenticados: Hoje, Plano, Tutor, Simulados…
-    │   ├── api/         # Tutor em streaming, exportação de cartas, documentos
-    │   ├── entrar/      # login e onboarding
-    │   └── sessao/      # sessões de estudo
-    ├── components/      # UI partilhada
-    ├── db/              # cliente e esquema Drizzle
-    └── lib/             # domínio: pesquisa, ingestão, plano, revisão, IA, quotas
+    │   ├── (app)/       # signed-in screens: Today, Plan, Tutor, Mock exams…
+    │   ├── api/         # streaming Tutor, flashcard export, documents
+    │   ├── entrar/      # login and onboarding
+    │   └── sessao/      # study sessions
+    ├── components/      # shared UI
+    ├── db/              # Drizzle client and schema
+    └── lib/             # domain: search, ingestion, plan, review, AI, quotas
 ```
 
 ---
 
-## Dados e privacidade
+## Data and privacy
 
-| Dado | Onde fica |
+| Data | Where it lives |
 |---|---|
-| Perfil do aluno (nome, email, ano, objetivos) | Postgres |
-| Sebentas | PDF em armazenamento de ficheiros; texto e vetores no Postgres |
-| Progresso, sessões, conversas do Tutor | Postgres |
-| Enviado ao fornecedor de IA | A pergunta, excertos relevantes das sebentas e o histórico recente da conversa. Nunca o nome nem o email. |
+| Student profile (name, email, year, goals) | Postgres |
+| Notes | PDF in file storage; text and vectors in Postgres |
+| Progress, sessions, Tutor conversations | Postgres |
+| Sent to the AI provider | The question, relevant passages from the notes and recent conversation history. Never the student's name or email. |
 
 ---
 
 ## Deploy
 
-O `render.yaml` é um Blueprint do Render: serviço Node em Frankfurt, plano free, build com `npm ci && npm run build` (descarrega também o modelo de embeddings), health check em `/api/health` e deploy automático a cada push para `main`.
+`render.yaml` is a Render Blueprint: a Node service in Frankfurt on the free plan, built with `npm ci && npm run build` (which also downloads the embeddings model), with a health check at `/api/health` and an automatic deploy on every push to `main`.
 
-1. No Render: New → Blueprint → este repositório.
-2. Preencher os segredos que o Render pede (os `sync: false`): `DATABASE_URL` (Supabase, Session pooler), `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `TURNU_ADMINS` e, quando existirem, `OPENAI_API_KEY`, `SMTP_USER` e `SMTP_PASS`. Sem `OPENAI_API_KEY`, a app diz que a IA ainda não está ativa em vez de dar erro.
-3. A base de dados: `DATABASE_URL=… npm run db:setup` uma vez (o `init.sql` é idempotente).
+1. On Render: New → Blueprint → this repository.
+2. Fill in the secrets Render asks for (the `sync: false` ones): `DATABASE_URL` (Supabase, Session pooler), `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `TURNU_ADMINS` and, once you have them, `OPENAI_API_KEY`, `SMTP_USER` and `SMTP_PASS`. Without `OPENAI_API_KEY`, the app says the AI isn't active yet instead of throwing an error.
+3. Set up the database once with `DATABASE_URL=… npm run db:setup` (`init.sql` is idempotent).
 
-Memória: o modelo de embeddings local ocupa perto de 700 MB, por isso o plano free (512 MB) não chega para a app a funcionar a sério.
+Memory: the local embeddings model takes about 700 MB, so the free plan (512 MB) isn't enough to run the app for real.
 
 ---
 
-## Antes de alunos reais
+## Before real students
 
-- [ ] Alojamento na UE: Postgres gerido com pgvector (Supabase, Frankfurt) e app num container Node.
-- [ ] PDFs em object storage em vez de disco local.
-- [ ] Chave de API do fornecedor de IA, com DPA assinado.
-- [ ] Envio de emails configurado (Resend).
-- [ ] RGPD: consentimento, política de privacidade, apagar conta e exportar dados, retenção das conversas.
-- [ ] Aviso no Tutor para não introduzir dados reais de doentes.
-- [ ] Uma UC validada com sebentas reais e alunos.
+- [ ] EU hosting: managed Postgres with pgvector (Supabase, Frankfurt) and the app in a Node container.
+- [ ] PDFs in object storage instead of local disk.
+- [ ] An API key from the AI provider, with a signed DPA.
+- [ ] Email sending configured (Resend).
+- [ ] GDPR: consent, privacy policy, account deletion and data export, and conversation retention.
+- [ ] A warning in the Tutor not to enter real patient data.
+- [ ] One course validated with real notes and students.
